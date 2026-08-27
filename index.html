@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine Reminder</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    max-width:600px;
+    margin:auto;
+    padding:20px;
+    background:#f5f5f5;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+button{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+.history{
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>💊 Daily Medicine Tracker</h2>
+
+<div class="card">
+    <h3>Morning Tablet</h3>
+    <button onclick="markTaken('Morning')">
+        ✅ Taken
+    </button>
+</div>
+
+<div class="card">
+    <h3>Evening Tablet</h3>
+    <button onclick="markTaken('Evening')">
+        ✅ Taken
+    </button>
+</div>
+
+<div class="card">
+    <h3>Status</h3>
+    <div id="status"></div>
+</div>
+
+<div class="card history">
+    <h3>History</h3>
+    <div id="history"></div>
+</div>
+
+<script>
+
+function getToday(){
+    return new Date().toLocaleDateString();
+}
+
+function markTaken(type){
+
+    let logs = JSON.parse(localStorage.getItem("logs")) || [];
+
+    logs.push({
+        date:getToday(),
+        type:type,
+        time:new Date().toLocaleTimeString()
+    });
+
+    localStorage.setItem("logs",JSON.stringify(logs));
+
+    document.getElementById("status").innerHTML =
+    type + " tablet taken at " +
+    new Date().toLocaleTimeString();
+
+    loadHistory();
+}
+
+function loadHistory(){
+
+    let logs = JSON.parse(localStorage.getItem("logs")) || "";
+
+    let html="";
+
+    logs.forEach(function(item){
+
+        html += `
+        <p>
+        ${item.date} |
+        ${item
